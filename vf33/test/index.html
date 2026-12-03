@@ -4,8 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fieldstone Kitchen</title>
-    <script type="module" crossorigin src="./assets/index-Zs92OeQ5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C0LBcKym.css">
+    <script>
+      // Same rules as initialTheme in src/theme/theme.ts (THEME_KEY): saved choice, else the device setting, else light.
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('fieldstone-theme');
+          if (saved === 'dark' || saved === 'light') theme = saved;
+          else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) {
+          if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cq3QdyB0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBlYwBJp.css">
   </head>
   <body>
     <div id="root"></div>
